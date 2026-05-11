@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Euro Truck Simulator - Car Edition</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="game-canvas"></canvas>
+        
+        <!-- HUD Overlay -->
+        <div id="hud">
+            <div id="speedometer">
+                <div class="speed-value">0</div>
+                <div class="speed-unit">KM/H</div>
+                <div class="gauge">
+                    <div class="gauge-fill" id="gauge-fill"></div>
+                </div>
+            </div>
+            
+            <div id="vehicle-info">
+                <div class="info-item">
+                    <span class="label">Gear:</span>
+                    <span class="value" id="gear">N</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">RPM:</span>
+                    <span class="value" id="rpm">0</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Fuel:</span>
+                    <span class="value" id="fuel">100%</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Drift:</span>
+                    <span class="value" id="drift-status">OFF</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Nitro:</span>
+                    <span class="value" id="nitro-status">READY</span>
+                </div>
+            </div>
+            
+            <div id="minimap">
+                <canvas id="minimap-canvas"></canvas>
+            </div>
+            
+            <div id="controls-info">
+                <div class="control-key">W/↑ - Accelerate</div>
+                <div class="control-key">S/↓ - Brake/Reverse</div>
+                <div class="control-key">A/← - Steer Left</div>
+                <div class="control-key">D/→ - Steer Right</div>
+                <div class="control-key">Shift - Drift</div>
+                <div class="control-key">Ctrl - Nitro Boost</div>
+                <div class="control-key">Space - Handbrake</div>
+                <div class="control-key">C - Change Camera</div>
+                <div class="control-key">G - Garage (Modify Car)</div>
+                <div class="control-key">M - Toggle Multiplayer</div>
+                <div style="color: #00ff00; margin-top: 10px; font-size: 12px;">P2: I/K - Accel/Brake, J/L - Steer, U - Drift</div>
+            </div>
+        </div>
+        
+        <!-- Loading Screen -->
+        <div id="loading-screen">
+            <div class="loading-content">
+                <h1>EURO TRUCK SIMULATOR</h1>
+                <h2>Car Edition</h2>
+                <div class="loading-bar">
+                    <div class="loading-progress" id="loading-progress"></div>
+                </div>
+                <p>Loading assets...</p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://unpkg.com/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+    <script>
+        // Check if GLTFLoader loaded
+        if (typeof THREE.GLTFLoader === 'undefined') {
+            console.error('GLTFLoader not loaded!');
+            alert('GLTFLoader failed to load. Please check your internet connection.');
+        } else {
+            console.log('GLTFLoader loaded successfully');
+        }
+    </script>
+    <script src="game.js"></script>
+</body>
+</html>
