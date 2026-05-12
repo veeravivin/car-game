@@ -1,191 +1,448 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+/* =============================================
+   EURO TRUCK SIMULATOR — CAR EDITION NEXT GEN
+   Master Stylesheet
+   ============================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600&display=swap');
+
+/* ── Reset ── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --c-accent:   #ff8c00;
+  --c-accent2:  #00d4ff;
+  --c-nitro:    #7b00ff;
+  --c-danger:   #ff2200;
+  --c-success:  #00e676;
+  --c-bg:       rgba(8, 8, 20, 0.85);
+  --c-panel:    rgba(10, 10, 30, 0.78);
+  --c-border:   rgba(255, 140, 0, 0.35);
+  --font-hud:   'Rajdhani', sans-serif;
+  --font-title: 'Orbitron', monospace;
+  --font-ui:    'Inter', sans-serif;
+  --blur:       blur(10px);
+  --radius:     10px;
+  --shadow-glow: 0 0 18px rgba(255,140,0,0.4);
 }
 
-body {
-    overflow: hidden;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: #000;
-}
+html, body { width: 100%; height: 100%; overflow: hidden; background: #000; }
+body { font-family: var(--font-hud); color: #fff; }
 
-#game-container {
-    width: 100vw;
-    height: 100vh;
-    position: relative;
-}
+/* ── Game container ── */
+#game-container { position: relative; width: 100vw; height: 100vh; }
+#game-canvas { display: block; width: 100%; height: 100%; }
 
-#game-canvas {
-    width: 100%;
-    height: 100%;
-    display: block;
-}
-
-/* HUD Styles */
-#hud {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 10;
-}
-
-#speedometer {
-    position: absolute;
-    bottom: 30px;
-    right: 30px;
-    width: 200px;
-    height: 200px;
-    background: rgba(0, 0, 0, 0.7);
-    border-radius: 50%;
-    border: 3px solid #ff6b00;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 0 20px rgba(255, 107, 0, 0.5);
-}
-
-.speed-value {
-    font-size: 48px;
-    font-weight: bold;
-    color: #fff;
-    text-shadow: 0 0 10px rgba(255, 107, 0, 0.8);
-}
-
-.speed-unit {
-    font-size: 14px;
-    color: #ff6b00;
-    margin-top: 5px;
-}
-
-.gauge {
-    position: absolute;
-    width: 180px;
-    height: 180px;
-    border-radius: 50%;
-    background: conic-gradient(from 180deg, #ff6b00 0deg, #ff6b00 var(--gauge-angle, 0deg), #333 var(--gauge-angle, 0deg), #333 180deg);
-    opacity: 0.3;
-}
-
-#vehicle-info {
-    position: absolute;
-    bottom: 30px;
-    left: 30px;
-    background: rgba(0, 0, 0, 0.7);
-    padding: 20px;
-    border-radius: 10px;
-    border: 2px solid #ff6b00;
-    min-width: 200px;
-}
-
-.info-item {
-    display: flex;
-    justify-content: space-between;
-    margin: 10px 0;
-    color: #fff;
-}
-
-.info-item .label {
-    color: #ff6b00;
-    font-weight: bold;
-}
-
-.info-item .value {
-    font-size: 18px;
-}
-
-#minimap {
-    position: absolute;
-    top: 30px;
-    right: 30px;
-    width: 200px;
-    height: 200px;
-    background: rgba(0, 0, 0, 0.7);
-    border: 2px solid #ff6b00;
-    border-radius: 10px;
-    overflow: hidden;
-}
-
-#minimap-canvas {
-    width: 100%;
-    height: 100%;
-}
-
-#controls-info {
-    position: absolute;
-    top: 30px;
-    left: 30px;
-    background: rgba(0, 0, 0, 0.7);
-    padding: 15px;
-    border-radius: 10px;
-    border: 2px solid #ff6b00;
-}
-
-.control-key {
-    color: #fff;
-    margin: 5px 0;
-    font-size: 14px;
-}
-
-.control-key::before {
-    content: "▸ ";
-    color: #ff6b00;
-}
-
-/* Loading Screen */
+/* =============================================
+   LOADING SCREEN
+   ============================================= */
 #loading-screen {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 1000;
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, #060614 0%, #0d0d2b 50%, #080818 100%);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 9999; transition: opacity 0.8s ease;
+}
+.loading-inner { text-align: center; padding: 2rem; }
+.loading-logo { margin-bottom: 2.5rem; }
+.ll-title {
+  font-family: var(--font-title);
+  font-size: clamp(1.8rem, 5vw, 3.5rem);
+  font-weight: 900; letter-spacing: 0.12em;
+  background: linear-gradient(90deg, #ff8c00, #fff, #00d4ff);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: none;
+  animation: titlePulse 2.5s ease-in-out infinite;
+}
+.ll-subtitle {
+  font-family: var(--font-hud); font-size: 1.2rem; font-weight: 600;
+  letter-spacing: 0.4em; color: #aaa; margin-top: 0.4rem;
+  text-transform: uppercase;
+}
+@keyframes titlePulse { 0%,100%{opacity:1} 50%{opacity:0.7} }
+
+.loading-bar-wrap {
+  width: min(360px, 80vw); height: 6px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 3px; overflow: hidden; margin: 0 auto 1.5rem;
+  box-shadow: 0 0 12px rgba(0,212,255,0.2);
+}
+.loading-bar-fill {
+  height: 100%; width: 0%;
+  background: linear-gradient(90deg, #ff8c00, #00d4ff);
+  border-radius: 3px;
+  transition: width 0.3s ease;
+  box-shadow: 0 0 10px #00d4ff;
+}
+.loading-tip { color: #666; font-size: 0.9rem; letter-spacing: 0.1em; }
+
+/* =============================================
+   HUD BASE
+   ============================================= */
+#hud {
+  position: absolute; inset: 0;
+  pointer-events: none; z-index: 10;
+  font-family: var(--font-hud);
 }
 
-.loading-content {
-    text-align: center;
-    color: #fff;
+/* ── Speed cluster (bottom-right) ── */
+#speed-cluster {
+  position: absolute; bottom: 24px; right: 24px;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+#neon-speedometer {
+  position: relative; width: 180px; height: 180px;
+  display: flex; align-items: center; justify-content: center;
+}
+#neon-speedometer canvas { position: absolute; inset: 0; }
+#speed-center {
+  position: relative; z-index: 1;
+  text-align: center; line-height: 1;
+}
+#speed-num {
+  font-family: var(--font-title); font-size: 3rem; font-weight: 900;
+  color: #fff; text-shadow: 0 0 16px var(--c-accent);
+  letter-spacing: -0.02em;
+  transition: color 0.2s;
+}
+#speed-unit { font-size: 0.75rem; letter-spacing: 0.25em; color: #888; margin-top: 2px; }
+#gear-label {
+  font-family: var(--font-title); font-size: 1.4rem; font-weight: 700;
+  color: var(--c-accent); margin-top: 4px;
+  text-shadow: 0 0 10px var(--c-accent);
+}
+#rpm-gauge { text-align: center; }
+#rpm-num { font-size: 0.78rem; color: #666; margin-top: 2px; }
+
+/* ── Vehicle info panel (bottom-left) ── */
+#vehicle-info-panel {
+  position: absolute; bottom: 24px; left: 24px;
+  background: var(--c-panel); backdrop-filter: var(--blur);
+  border: 1px solid var(--c-border); border-radius: var(--radius);
+  padding: 14px 16px; min-width: 200px;
+  box-shadow: var(--shadow-glow);
+}
+.info-row {
+  display: flex; align-items: center; gap: 8px;
+  margin: 8px 0; font-size: 0.82rem;
+}
+.info-lbl { color: var(--c-accent); font-weight: 700; width: 44px; font-size: 0.72rem; letter-spacing: 0.1em; }
+.info-val { color: #fff; font-weight: 600; width: 28px; text-align: right; font-size: 0.78rem; }
+.bar-wrap { flex: 1; height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 3px; transition: width 0.15s ease; }
+.fuel-color   { background: linear-gradient(90deg, #00e676, #aaff00); }
+.nitro-color  { background: linear-gradient(90deg, #00d4ff, #7b00ff); }
+.damage-color { background: linear-gradient(90deg, #ff8c00, #ff2200); }
+.xp-color     { background: linear-gradient(90deg, #ffd700, #ff8c00); }
+
+/* ── Minimap (top-right) ── */
+#minimap-wrap {
+  position: absolute; top: 24px; right: 24px;
+  background: var(--c-panel); backdrop-filter: var(--blur);
+  border: 1px solid var(--c-border); border-radius: 50%;
+  width: 170px; height: 170px; overflow: hidden;
+  box-shadow: 0 0 20px rgba(0,0,0,0.6), 0 0 12px rgba(255,140,0,0.2);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+#minimap-label {
+  position: absolute; top: 8px;
+  font-family: var(--font-title); font-size: 0.62rem;
+  letter-spacing: 0.2em; color: #555;
+  z-index: 2;
+}
+#minimap-canvas { width: 160px; height: 160px; border-radius: 50%; }
+
+/* ── Drift HUD (top-center) ── */
+#drift-hud {
+  position: absolute; top: 24px; left: 50%; transform: translateX(-50%);
+  text-align: center;
+  transition: opacity 0.4s;
+}
+#drift-score {
+  font-family: var(--font-title); font-size: 2.4rem; font-weight: 900;
+  color: #ff8c00; text-shadow: 0 0 24px #ff8c00, 0 0 50px #ff4400;
+  line-height: 1; letter-spacing: 0.06em;
+  transition: opacity 0.5s;
+}
+#drift-mult {
+  font-family: var(--font-hud); font-size: 1.1rem; font-weight: 700;
+  color: #fff; letter-spacing: 0.2em;
 }
 
-.loading-content h1 {
-    font-size: 48px;
-    color: #ff6b00;
-    text-shadow: 0 0 20px rgba(255, 107, 0, 0.5);
-    margin-bottom: 10px;
+/* ── Status cluster (top-left) ── */
+#status-cluster {
+  position: absolute; top: 24px; left: 24px;
+  background: var(--c-panel); backdrop-filter: var(--blur);
+  border: 1px solid var(--c-border); border-radius: var(--radius);
+  padding: 12px 16px; min-width: 180px;
+  box-shadow: var(--shadow-glow);
+}
+#cash-display {
+  font-family: var(--font-title); font-size: 1.1rem; font-weight: 700;
+  color: #ffd700; text-shadow: 0 0 10px #ffd700;
+  margin-bottom: 8px; letter-spacing: 0.05em;
+}
+#time-of-day {
+  font-family: var(--font-title); font-size: 0.85rem; color: #aaa;
+  margin-top: 6px; letter-spacing: 0.15em;
+}
+#weather-icon { font-size: 1.1rem; margin-top: 2px; }
+
+/* ── Controls hint ── */
+#controls-hint {
+  position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+  background: rgba(0,0,0,0.5);
+  color: #555; font-size: 0.68rem; letter-spacing: 0.08em;
+  padding: 5px 14px; border-radius: 8px 8px 0 0;
+  white-space: nowrap; overflow: hidden;
+  transition: opacity 3s ease;
+  pointer-events: none;
 }
 
-.loading-content h2 {
-    font-size: 24px;
-    color: #fff;
-    margin-bottom: 30px;
+/* ── Mission box ── */
+#mission-box {
+  position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%);
+  background: var(--c-panel); backdrop-filter: var(--blur);
+  border: 1px solid rgba(0,212,255,0.3); border-radius: var(--radius);
+  padding: 12px 20px; text-align: center; min-width: 240px;
+  box-shadow: 0 0 20px rgba(0,212,255,0.2);
+}
+.mission-title { color: var(--c-accent2); font-size: 0.72rem; letter-spacing: 0.25em; margin-bottom: 6px; }
+#mission-text { color: #fff; font-size: 0.95rem; font-weight: 600; }
+
+/* ── Notifications ── */
+#notif-container {
+  position: absolute; top: 50%; right: 24px; transform: translateY(-50%);
+  display: flex; flex-direction: column; gap: 8px;
+  pointer-events: none;
+}
+.notif-item {
+  background: var(--c-panel); backdrop-filter: var(--blur);
+  border: 1px solid var(--c-accent);
+  border-radius: 8px; padding: 8px 16px;
+  font-family: var(--font-hud); font-weight: 700; font-size: 0.9rem;
+  color: var(--c-accent);
+  animation: notifIn 0.3s ease;
+  transition: opacity 0.5s;
+}
+.notif-fade { opacity: 0; }
+@keyframes notifIn { from { opacity:0; transform:translateX(20px); } to { opacity:1; transform:none; } }
+
+/* =============================================
+   CAR SELECTION SCREEN
+   ============================================= */
+#car-selection-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(160deg, #06071a 0%, #0d0d30 40%, #060614 100%);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 500; overflow-y: auto; padding: 2rem 1rem;
+}
+.cs-content { max-width: 1100px; width: 100%; text-align: center; }
+.cs-logo { margin-bottom: 2.5rem; }
+.cs-title {
+  font-family: var(--font-title); font-size: clamp(1.6rem, 5vw, 3rem);
+  font-weight: 900; letter-spacing: 0.15em;
+  background: linear-gradient(90deg, #ff8c00, #fff 50%, #00d4ff);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.cs-subtitle {
+  font-family: var(--font-hud); font-size: 0.85rem; letter-spacing: 0.5em;
+  color: #555; margin-top: 6px; text-transform: uppercase;
+}
+.cs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px; margin-bottom: 2rem;
+}
+.cs-card {
+  background: rgba(255,255,255,0.04); border: 2px solid rgba(255,255,255,0.1);
+  border-radius: 14px; padding: 16px 12px; cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  position: relative;
+}
+.cs-card:hover { transform: translateY(-4px); border-color: var(--c-accent); box-shadow: 0 8px 30px rgba(255,140,0,0.2); }
+.cs-card.selected { border-color: var(--c-accent); box-shadow: 0 0 24px rgba(255,140,0,0.4); }
+.cs-card.locked::after {
+  content: '🔒'; position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2rem; background: rgba(0,0,0,0.65); border-radius: 12px;
+}
+.cs-card img { width: 100%; height: 80px; object-fit: contain; }
+.cs-name { font-family: var(--font-hud); font-size: 0.95rem; font-weight: 700; margin: 8px 0 4px; }
+.cs-specs { display: flex; justify-content: space-around; font-size: 0.7rem; color: #888; margin-bottom: 6px; }
+.cs-price { font-size: 0.78rem; color: #ffd700; font-weight: 600; }
+.cs-actions { display: flex; gap: 16px; justify-content: center; margin-bottom: 1rem; flex-wrap: wrap; }
+.cs-btn {
+  font-family: var(--font-title); font-size: 0.9rem; font-weight: 700;
+  letter-spacing: 0.1em; padding: 14px 36px; border: none; border-radius: 8px;
+  cursor: pointer; transition: all 0.2s; pointer-events: all;
+}
+.cs-start {
+  background: linear-gradient(135deg, #ff8c00, #e05000);
+  color: #fff; box-shadow: 0 4px 20px rgba(255,140,0,0.4);
+}
+.cs-start:hover { transform: scale(1.05); box-shadow: 0 6px 28px rgba(255,140,0,0.6); }
+.cs-mp {
+  background: linear-gradient(135deg, #00d4ff, #0077cc);
+  color: #fff; box-shadow: 0 4px 20px rgba(0,212,255,0.3);
+}
+.cs-mp:hover { transform: scale(1.05); }
+.cs-money { font-family: var(--font-title); font-size: 1.1rem; color: #ffd700; letter-spacing: 0.1em; }
+.shake { animation: shake 0.4s ease; }
+@keyframes shake { 0%,100%{transform:none} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+
+/* =============================================
+   GARAGE OVERLAY
+   ============================================= */
+#garage-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(160deg, #04040f 0%, #0a0a28 100%);
+  z-index: 400; overflow-y: auto;
+  display: flex; flex-direction: column; pointer-events: all;
+}
+.garage-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 28px; border-bottom: 1px solid rgba(255,140,0,0.2);
+  background: rgba(0,0,0,0.4); backdrop-filter: blur(6px);
+}
+.garage-title { font-family: var(--font-title); font-size: 1.6rem; font-weight: 900; color: var(--c-accent); letter-spacing: 0.1em; }
+.garage-subtitle { font-family: var(--font-hud); font-size: 1rem; color: #aaa; }
+.garage-close-btn {
+  font-family: var(--font-title); font-size: 0.9rem; font-weight: 700;
+  background: linear-gradient(135deg, #ff8c00, #e05000);
+  color: #fff; border: none; border-radius: 8px;
+  padding: 10px 24px; cursor: pointer; letter-spacing: 0.1em;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.garage-close-btn:hover { transform: scale(1.05); box-shadow: 0 0 20px rgba(255,140,0,0.5); }
+
+.garage-body {
+  display: flex; gap: 24px; padding: 20px 28px;
+  flex-wrap: wrap; flex: 1;
 }
 
-.loading-bar {
-    width: 300px;
-    height: 10px;
-    background: #333;
-    border-radius: 5px;
-    overflow: hidden;
-    margin: 20px auto;
+/* 3D preview */
+.garage-preview-wrap {
+  flex: 1; min-width: 280px; min-height: 300px; position: relative;
+  background: #05050f; border-radius: 14px; overflow: hidden;
+  border: 1px solid rgba(255,140,0,0.15);
 }
-
-.loading-progress {
-    height: 100%;
-    background: linear-gradient(90deg, #ff6b00, #ff8c00);
-    width: 0%;
-    transition: width 0.3s ease;
-    border-radius: 5px;
+#garage-3d-canvas { width: 100%; height: 100%; display: block; }
+.garage-preview-label {
+  position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+  font-size: 0.7rem; color: #444; letter-spacing: 0.15em;
 }
+.garage-stats-overlay {
+  position: absolute; top: 12px; left: 12px;
+  background: rgba(0,0,0,0.6); border-radius: 8px; padding: 8px 12px;
+}
+.gstat { font-size: 0.75rem; color: #aaa; margin: 3px 0; }
 
-.loading-content p {
-    color: #888;
-    margin-top: 20px;
+/* Options panel */
+.garage-options { flex: 1; min-width: 280px; display: flex; flex-direction: column; gap: 16px; }
+.garage-section { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 16px; }
+.gsec-title { font-family: var(--font-title); font-size: 0.75rem; letter-spacing: 0.2em; color: var(--c-accent); margin-bottom: 12px; text-transform: uppercase; }
+
+/* Car select row */
+.car-select-row { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; }
+.car-select-card {
+  min-width: 110px; background: rgba(255,255,255,0.04);
+  border: 2px solid rgba(255,255,255,0.08); border-radius: 10px;
+  padding: 10px 8px; cursor: pointer; text-align: center;
+  transition: border-color 0.2s, transform 0.2s; position: relative;
+}
+.car-select-card.selected { border-color: var(--c-accent); }
+.car-select-card.locked::after {
+  content: '🔒'; position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(0,0,0,0.7); border-radius: 8px; font-size: 1.5rem;
+}
+.car-select-card img { width: 80px; height: 50px; object-fit: contain; }
+.csname { font-size: 0.72rem; font-weight: 700; margin-top: 4px; }
+.csprice { font-size: 0.65rem; color: #ffd700; margin-top: 2px; }
+
+/* Color swatches */
+.color-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.color-swatch {
+  width: 34px; height: 34px; border-radius: 50%;
+  border: 3px solid rgba(255,255,255,0.12); cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s;
+}
+.color-swatch:hover { transform: scale(1.2); border-color: #fff; }
+
+/* Upgrade rows */
+.upgrade-row { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+.upgrade-label { font-size: 0.8rem; color: #ccc; width: 90px; }
+.upgrade-bar-wrap { flex: 1; height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; overflow: hidden; }
+.upgrade-bar { height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--c-accent), var(--c-accent2)); transition: width 0.3s; }
+.upgrade-btn {
+  font-family: var(--font-hud); font-size: 0.72rem; font-weight: 700;
+  padding: 5px 10px; background: rgba(255,140,0,0.15);
+  border: 1px solid rgba(255,140,0,0.3); border-radius: 6px;
+  color: var(--c-accent); cursor: pointer; white-space: nowrap;
+  transition: background 0.2s;
+}
+.upgrade-btn:hover { background: rgba(255,140,0,0.3); }
+
+/* Exhaust style */
+.exhaust-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.exhaust-btn {
+  font-family: var(--font-hud); font-size: 0.78rem; font-weight: 600;
+  padding: 7px 16px; background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.15); border-radius: 8px;
+  color: #aaa; cursor: pointer; transition: all 0.2s;
+}
+.exhaust-btn.active, .exhaust-btn:hover { background: rgba(255,140,0,0.2); border-color: var(--c-accent); color: var(--c-accent); }
+
+/* =============================================
+   TOUCH CONTROLS (mobile)
+   ============================================= */
+#touch-controls {
+  display: none; /* shown on mobile via JS */
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 140px; pointer-events: all;
+  padding: 8px;
+  justify-content: space-between; align-items: flex-end;
+  gap: 8px;
+}
+#touch-left, #touch-center, #touch-right { display: flex; gap: 8px; }
+#touch-accel-wrap { display: flex; gap: 6px; }
+.touch-btn {
+  font-family: var(--font-title); font-size: 0.7rem; font-weight: 700;
+  padding: 14px 18px; min-width: 64px; min-height: 56px;
+  background: rgba(0,0,0,0.55); backdrop-filter: blur(6px);
+  border: 2px solid rgba(255,140,0,0.4); border-radius: 10px;
+  color: #fff; cursor: pointer; user-select: none; -webkit-user-select: none;
+  text-align: center; letter-spacing: 0.08em;
+  transition: background 0.1s, transform 0.1s;
+}
+.touch-btn:active { background: rgba(255,140,0,0.35); transform: scale(0.95); }
+#touch-nitro { border-color: rgba(0,212,255,0.5); color: var(--c-accent2); }
+#touch-drift { border-color: rgba(255,100,0,0.5); color: #ff8c00; }
+
+/* =============================================
+   SPEED LINES (canvas overlay - added by JS)
+   ============================================= */
+#speed-lines { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
+
+/* =============================================
+   SCROLLBAR
+   ============================================= */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: rgba(0,0,0,0.3); }
+::-webkit-scrollbar-thumb { background: var(--c-accent); border-radius: 3px; }
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+@media (max-width: 640px) {
+  #speed-cluster { bottom: 160px; right: 12px; }
+  #neon-speedometer { width: 140px; height: 140px; }
+  #speed-num { font-size: 2.2rem; }
+  #vehicle-info-panel { bottom: 160px; left: 12px; padding: 10px 12px; min-width: 160px; }
+  #minimap-wrap { width: 120px; height: 120px; top: 12px; right: 12px; }
+  #minimap-canvas { width: 114px; height: 114px; }
+  #status-cluster { top: 12px; left: 12px; padding: 8px 12px; min-width: 130px; }
+  #controls-hint { display: none; }
+  #touch-controls { display: flex; }
 }
